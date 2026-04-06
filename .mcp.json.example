@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "task-bridge": {
+      "command": "node",
+      "args": ["mcp-task-bridge/index.js"],
+      "env": {
+        "TICKETS_DIR": "/absolute/path/to/your/project/tickets",
+        "PROJECT_DIR": "/absolute/path/to/your/project",
+        "OPENCODE_BIN": "opencode"
+      }
+    }
+  }
+}
