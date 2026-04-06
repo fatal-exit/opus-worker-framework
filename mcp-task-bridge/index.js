@@ -180,8 +180,10 @@ ${done}
  * Returns { exitCode, stdout, stderr }.
  */
 function runWorker(ticketPath) {
+  const ticketContent = readFileSync(ticketPath, "utf-8");
+  const prompt = `You are a worker implementing a task ticket. Read the ticket below, then implement everything it specifies. When done, write your report to the path shown in the Definition of Done.\n\nWorking directory: ${PROJECT_DIR}\n\n---\n\n${ticketContent}`;
   return new Promise((resolvePromise, reject) => {
-    const proc = spawn(OPENCODE_BIN, [ticketPath], {
+    const proc = spawn(OPENCODE_BIN, ["run", prompt], {
       cwd: PROJECT_DIR,
       stdio: ["ignore", "pipe", "pipe"],
     });

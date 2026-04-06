@@ -1,13 +1,56 @@
 {
-  "mcpServers": {
-    "task-bridge": {
-      "command": "node",
-      "args": ["mcp-task-bridge/index.js"],
-      "env": {
-        "TICKETS_DIR": "/absolute/path/to/your/project/tickets",
-        "PROJECT_DIR": "/absolute/path/to/your/project",
-        "OPENCODE_BIN": "opencode"
+  "_comment": "Copy this file to .mcp.json and fill in your paths, or run scripts/setup.sh (bash) / scripts/setup.ps1 (PowerShell) to generate it.",
+
+  "_macOS": {
+    "mcpServers": {
+      "task-bridge": {
+        "command": "/opt/homebrew/bin/node",
+        "args": ["mcp-task-bridge/index.js"],
+        "env": {
+          "TICKETS_DIR": "/Users/YOUR_USERNAME/Projects/your-project/tickets",
+          "PROJECT_DIR": "/Users/YOUR_USERNAME/Projects/your-project",
+          "OPENCODE_BIN": "/Applications/OpenCode.app/Contents/MacOS/opencode-cli"
+        }
       }
     }
+  },
+
+  "_windows": {
+    "mcpServers": {
+      "task-bridge": {
+        "command": "node",
+        "args": ["mcp-task-bridge/index.js"],
+        "env": {
+          "TICKETS_DIR": "C:\\Users\\YOUR_USERNAME\\Projects\\your-project\\tickets",
+          "PROJECT_DIR": "C:\\Users\\YOUR_USERNAME\\Projects\\your-project",
+          "OPENCODE_BIN": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\opencode\\opencode.exe"
+        }
+      }
+    }
+  },
+
+  "_linux": {
+    "mcpServers": {
+      "task-bridge": {
+        "command": "node",
+        "args": ["mcp-task-bridge/index.js"],
+        "env": {
+          "TICKETS_DIR": "/home/YOUR_USERNAME/projects/your-project/tickets",
+          "PROJECT_DIR": "/home/YOUR_USERNAME/projects/your-project",
+          "OPENCODE_BIN": "/usr/local/bin/opencode"
+        }
+      }
+    }
+  },
+
+  "_notes": {
+    "OPENCODE_BIN alternatives": {
+      "OpenCode (macOS)":   "/Applications/OpenCode.app/Contents/MacOS/opencode-cli",
+      "OpenCode (Windows)": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\opencode\\opencode.exe",
+      "OpenCode (Linux)":   "/usr/local/bin/opencode",
+      "Claude Code":        "claude",
+      "Any CLI":            "Must support: <bin> run \"<prompt>\""
+    },
+    "node path": "Use full path if node is not on the MCP host's PATH (e.g. /opt/homebrew/bin/node on macOS with Homebrew)"
   }
 }

@@ -46,8 +46,8 @@ Then create a `.mcp.json` in your project root (see `.mcp.json.example` in the f
 
 ## Compatible Workers
 
-The `OPENCODE_BIN` receives the ticket file path as its first argument and runs in `PROJECT_DIR`:
+The bridge reads the ticket content and passes it as a prompt via `<OPENCODE_BIN> run "<prompt>"`. The prompt includes the full ticket text and working directory context. The worker CLI must support a `run` subcommand that accepts a prompt string.
 
-- **OpenCode** — `opencode` or `/Applications/OpenCode.app/Contents/MacOS/opencode-cli`
-- **Claude Code** — `claude`
-- **Any CLI** that reads a markdown file as a task prompt
+- **OpenCode** — `opencode` (default) or set `OPENCODE_BIN` to a full path
+- **Claude Code** — set `OPENCODE_BIN=claude`
+- **Any CLI** that supports `<bin> run "<prompt>"` and runs non-interactively
